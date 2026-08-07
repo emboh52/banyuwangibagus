@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Banyuwangi - Sunrise Of Java</title>
+  
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
   
   <style>
     /* =========================================================
@@ -112,7 +111,7 @@
     }
 
     /* =========================================================
-       3. HERO SECTION (Local Image Background)
+       3. HERO SECTION
        ========================================================= */
     .hero {
       position: relative;
@@ -123,7 +122,7 @@
       background: 
         linear-gradient(to right, rgba(11, 17, 24, 0.85) 30%, rgba(11, 17, 24, 0.3) 70%, rgba(11, 17, 24, 0.9)),
         linear-gradient(to top, var(--bg-dark) 0%, transparent 20%),
-        url('images/hero-bg.jpg') center/cover no-repeat;
+        url('images/gandrung.jpg') center/cover no-repeat;
       transition: background-image 0.5s ease-in-out;
     }
 
@@ -450,7 +449,7 @@
     }
 
     /* =========================================================
-       6. MODAL / POPUP STYLING (CARA 1)
+       6. MODAL / POPUP STYLING
        ========================================================= */
     .modal {
       position: fixed;
@@ -767,25 +766,25 @@
 
       <div class="video-grid">
         <!-- Video 1: Kawah Ijen -->
-        <a href="https://youtu.be/pVD6QLD6aeI?si=LP6vF3JCdbncqiUr" target="_blank" class="video-card">
+        <a href="https://youtu.be/pVD6QLD6aeI?si=LP6vF3JCdbncqiUr" target="_blank" rel="noopener noreferrer" class="video-card">
           <img src="images/belerang.jpg" alt="Kawah Ijen">
           <div class="play-btn"><i data-lucide="play"></i></div>
         </a>
 
         <!-- Video 2: Baluran -->
-        <a href="https://youtu.be/rN2y8Vy9xdE?si=W1033Ual8UPxDR4B" target="_blank" class="video-card">
+        <a href="https://youtu.be/rN2y8Vy9xdE?si=W1033Ual8UPxDR4B" target="_blank" rel="noopener noreferrer" class="video-card">
           <img src="images/savana.jpg" alt="Savana Baluran">
           <div class="play-btn"><i data-lucide="play"></i></div>
         </a>
 
         <!-- Video 3: Pulau Merah -->
-        <a href="https://youtu.be/_ISRowFfz-g?si=QBuqslRgw7VXW-gl" target="_blank" class="video-card">
+        <a href="https://youtu.be/_ISRowFfz-g?si=QBuqslRgw7VXW-gl" target="_blank" rel="noopener noreferrer" class="video-card">
           <img src="images/merah.jpg" alt="Pulau Merah">
           <div class="play-btn"><i data-lucide="play"></i></div>
         </a>
 
         <!-- Video 4: De Djawatan -->
-        <a href="https://youtu.be/e22O_p8N_zo?si=TYdUAlsixJGfziFk" target="_blank" class="video-card">
+        <a href="https://youtu.be/e22O_p8N_zo?si=TYdUAlsixJGfziFk" target="_blank" rel="noopener noreferrer" class="video-card">
           <img src="images/jawa.jpg" alt="De Djawatan">
           <div class="play-btn"><i data-lucide="play"></i></div>
         </a>
@@ -794,7 +793,7 @@
   </section>
 
   <!-- =========================================================
-       POPUP MODAL ARTIKEL (CARA 1)
+       POPUP MODAL ARTIKEL
        ========================================================= -->
   <!-- MODAL 1: PECEL PITIK -->
   <div class="modal" id="modal-ancient-grove">
@@ -887,66 +886,77 @@
     </div>
   </footer>
 
-  <!-- SCRIPTS -->
+  <!-- Lucide Icons Script -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <!-- APP SCRIPTS -->
   <script>
-    // Init Lucide Icons
-    lucide.createIcons();
+    document.addEventListener("DOMContentLoaded", function () {
+      // Initialize Lucide Icons jika skrip eksternal sudah termuat
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
 
-    // 1. Script Slider/Pagination Hero
-    const pageBtns = document.querySelectorAll('.page-btn');
-    const heroSection = document.querySelector('.hero');
-    const heroTitle = document.getElementById('heroTitle');
-    const heroDesc = document.getElementById('heroDesc');
+      // 1. Script Slider/Pagination Hero
+      const pageBtns = document.querySelectorAll('.page-btn');
+      const heroSection = document.querySelector('.hero');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroDesc = document.getElementById('heroDesc');
 
-    pageBtns.forEach(btn => {
-      btn.addEventListener('click', function() {
-        pageBtns.forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
+      pageBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          pageBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
 
-        const newBg = this.getAttribute('data-bg');
-        const newTitle = this.getAttribute('data-title');
-        const newDesc = this.getAttribute('data-desc');
+          const newBg = this.getAttribute('data-bg');
+          const newTitle = this.getAttribute('data-title');
+          const newDesc = this.getAttribute('data-desc');
 
-        heroSection.style.backgroundImage = `
-          linear-gradient(to right, rgba(11, 17, 24, 0.85) 30%, rgba(11, 17, 24, 0.3) 70%, rgba(11, 17, 24, 0.9)),
-          linear-gradient(to top, var(--bg-dark) 0%, transparent 20%),
-          url('${newBg}')
-        `;
+          if (heroSection && newBg) {
+            heroSection.style.backgroundImage = `
+              linear-gradient(to right, rgba(11, 17, 24, 0.85) 30%, rgba(11, 17, 24, 0.3) 70%, rgba(11, 17, 24, 0.9)),
+              linear-gradient(to top, var(--bg-dark) 0%, transparent 20%),
+              url('${newBg}')
+            `;
+          }
 
-        heroTitle.textContent = newTitle;
-        heroDesc.textContent = newDesc;
+          if (heroTitle && newTitle) heroTitle.textContent = newTitle;
+          if (heroDesc && newDesc) heroDesc.textContent = newDesc;
+        });
       });
-    });
 
-    // Otomatis memicu klik pada tombol 01 saat pertama kali halaman dimuat
-    if (pageBtns.length > 0) {
-      pageBtns[0].click();
-    }
+      // Picu event klik pada item 01 secara aman saat DOM terisi penuh
+      if (pageBtns.length > 0) {
+        pageBtns[0].click();
+      }
 
-    // 2. Script PopUp Modal Artikel (Cara 1)
-    const openModalBtns = document.querySelectorAll('.open-modal-btn');
-    const closeModalBtns = document.querySelectorAll('.modal-close-btn');
-    const modalOverlays = document.querySelectorAll('.modal-overlay');
+      // 2. Script PopUp Modal Artikel
+      const openModalBtns = document.querySelectorAll('.open-modal-btn');
+      const closeModalBtns = document.querySelectorAll('.modal-close-btn');
+      const modalOverlays = document.querySelectorAll('.modal-overlay');
 
-    openModalBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-target');
-        const targetModal = document.getElementById(targetId);
-        if(targetModal) {
-          targetModal.classList.add('active');
-        }
+      openModalBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          const targetModal = document.getElementById(targetId);
+          if (targetModal) {
+            targetModal.classList.add('active');
+          }
+        });
       });
-    });
 
-    closeModalBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        btn.closest('.modal').classList.remove('active');
+      closeModalBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modal = btn.closest('.modal');
+          if (modal) modal.classList.remove('active');
+        });
       });
-    });
 
-    modalOverlays.forEach(overlay => {
-      overlay.addEventListener('click', () => {
-        overlay.closest('.modal').classList.remove('active');
+      modalOverlays.forEach(overlay => {
+        overlay.addEventListener('click', () => {
+          const modal = overlay.closest('.modal');
+          if (modal) modal.classList.remove('active');
+        });
       });
     });
   </script>
